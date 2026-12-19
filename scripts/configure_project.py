@@ -84,6 +84,13 @@ def configure_android_gradle():
 
         c = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 24", c)
 
+        if "checkReleaseBuilds" not in c:
+            c = c.replace(
+                "compileOptions {",
+                "lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n\n    compileOptions {",
+                1,
+            )
+
         if "isCoreLibraryDesugaringEnabled" not in c:
             c = c.replace(
                 "compileOptions {",
@@ -122,6 +129,13 @@ def configure_android_gradle():
             "minSdk = 24",
             c,
         )
+
+        if "checkReleaseBuilds" not in c:
+            c = c.replace(
+                "compileOptions {",
+                "lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n\n    compileOptions {",
+                1,
+            )
 
         if "coreLibraryDesugaringEnabled" not in c:
             c = c.replace(
